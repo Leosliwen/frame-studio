@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#121516">
+  <title>Frame Studio · 分镜工坊</title>
+  <link rel="stylesheet" href="/static/style.css?v=20261213a">
+  <script src="/static/assistant.js" defer></script>
+  <script src="/static/asset-views.js" defer></script>
+  <script src="/static/app.js?v=20261213a" defer></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="分镜工坊首页"><span class="brand-mark">F<span></span></span><span>Frame Studio<small>分镜工坊</small></span></a>
+      <div class="workspace-label">工作空间 <span class="workspace-actions"><button id="add-workspace" class="icon-button" title="新建工作空间">＋</button><button id="delete-workspace" class="icon-button" title="删除当前工作空间及其所有资产">×</button></span></div>
+      <select id="workspace" aria-label="选择工作空间"></select>
+      <div class="nav-label">创作</div>
+      <nav id="navigation">
+        <button data-view="shot" class="nav-item active"><span class="nav-symbol">▤</span>分镜 <span class="count" data-count="shot">0</span></button>
+        <button data-view="assistant" class="nav-item"><span class="nav-symbol">✧</span>AI 助手</button>
+        <div class="nav-divider"></div>
+        <button data-view="character" class="nav-item"><span class="nav-symbol">♙</span>角色 <span class="count" data-count="character">0</span></button>
+        <button data-view="scene" class="nav-item"><span class="nav-symbol">▧</span>场景 <span class="count" data-count="scene">0</span></button>
+        <button data-view="prop" class="nav-item"><span class="nav-symbol">◇</span>道具 <span class="count" data-count="prop">0</span></button>
+        <button data-view="tail" class="nav-item"><span class="nav-symbol">▣</span>尾帧 <span class="count" data-count="tail">0</span></button>
+        <button data-view="upscale" class="nav-item"><span class="nav-symbol">✦</span>视频超分</button>
+        <button data-view="lut" class="nav-item"><span class="nav-symbol">◐</span>LUT 调色</button>
+        <div class="nav-divider"></div>
+        <button data-view="history" class="nav-item"><span class="nav-symbol">◷</span>生成记录 <span id="running-count" class="count">0</span></button>
+        <button data-view="logs" class="nav-item"><span class="nav-symbol">⌘</span>显卡日志</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="privacy-note"><span class="status-dot"></span>文件保存在本机工作空间</div><button data-view="settings" class="nav-item"><span class="nav-symbol">⚙</span>模型设置</button><a id="export" class="nav-item" href="/api/export/default"><span class="nav-symbol">↓</span>导出工作空间</a></div>
+    </aside>
+    <main>
+      <header class="topbar"><span class="breadcrumb">工作空间 <span>/</span> <b id="breadcrumb">分镜</b></span><div class="topbar-right"><span class="prompt-contract">提示词原文直传</span><button id="mobile-settings" class="quiet" data-view="settings">模型</button><button id="density" class="quiet" title="切换列表密度">紧凑视图</button><button id="theme" class="quiet" title="切换明暗主题">浅色</button><span class="connection" id="connection">已连接</span></div></header>
+      <section id="content" class="content"></section>
+    </main>
+  </div>
+  <dialog id="create-dialog" class="small-dialog"><form id="create-form"><div class="dialog-heading"><h2 id="create-title">新建分镜</h2><button type="button" class="icon-button close-dialog" aria-label="关闭">×</button></div><label>名称<input id="create-name" required maxlength="160" autocomplete="off" placeholder="为这次创作起个名字"></label><div class="dialog-actions"><button type="button" class="secondary close-dialog">取消</button><button type="submit" class="primary">创建</button></div></form></dialog>
+  <dialog id="reference-dialog" class="reference-dialog"><div class="dialog-heading"><div><h2>选择参考图</h2><p>可混合引用角色、场景、道具和尾帧。按选择顺序发送。</p></div><button class="icon-button close-dialog" aria-label="关闭">×</button></div><div class="reference-tools"><input id="reference-search" placeholder="搜索素材名称" aria-label="搜索参考素材"><select id="reference-filter" aria-label="筛选素材类型"><option value="all">全部图片</option><option value="character">角色</option><option value="scene">场景</option><option value="prop">道具</option><option value="tail">尾帧</option><option value="ref_video">参考视频</option><option value="ref_audio">参考音频</option><option value="upload">已上传</option></select><label class="secondary upload-button">上传图/视/音频<input id="reference-upload" type="file" accept="image/png,image/jpeg,image/webp,video/mp4,video/quicktime,video/webm,audio/wav,audio/mpeg,audio/mp4,audio/flac,audio/ogg,audio/aac" multiple hidden></label></div><div id="reference-grid" class="reference-grid"></div><div class="dialog-actions"><span id="reference-selection" class="muted"></span><button id="reference-done" class="primary">添加选中图片</button></div></dialog>
+  <dialog id="preview-dialog" class="preview-dialog"><div class="dialog-heading"><h2 id="preview-title"></h2><button class="icon-button close-dialog" aria-label="关闭">×</button></div><div id="preview-body"></div></dialog>
+  <dialog id="confirm-dialog" class="small-dialog"><div class="dialog-heading"><h2>删除此项？</h2></div><p>图片、视频和历史记录仍保存在工作空间。</p><div class="dialog-actions"><button class="secondary close-dialog">取消</button><button id="confirm-delete" class="danger">删除</button></div></dialog>
+  <div id="toast" role="status" class="toast" hidden></div>
+</body>
+</html>

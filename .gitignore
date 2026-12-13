@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+*.bak*
+data/
+*.db
+*.sqlite*
+smi_log.txt
+engine_env.json
+*.log
+.env
+.env.*
+.pytest_cache/
